@@ -1,3 +1,4 @@
 #pragma once
+#include <Windows.h>
 
-int file_reader(int argc, const char *argv[]);
+HANDLE file_reader(int argc, const char *argv[]);
