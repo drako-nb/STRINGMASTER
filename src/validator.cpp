@@ -1,15 +1,26 @@
 #include <Windows.h>
 #include <stdio.h>
 
+
+//checking that is not in DOS mode
 int validator(HANDLE hFile) {
+
+  LARGE_INTEGER size;
+  GetFileSizeEx(hFile, &size);
+  if (!GetFileSizeEx(hFile, &size)) {
+    printf("error getting file size\n");
+    return 1;
+}
 //mapping the file
   HANDLE hMapping = CreateFileMappingA(hFile, NULL, PAGE_READONLY, 0, 0, NULL);
   if (!hMapping) {
-    printf("error with the mapping");
+    printf("error with the mapping\n");
     return 1;
   }
 
-  LPVOID pBase = MapViewOfFile(hMapping, FILE_MAP_READ, 0, 0, 0);
+  char* pBase;
+  pBase = static_cast<char *>(MapViewOfFile(hMapping, FILE_MAP_READ, 0, 0, 0));
+
   if (!pBase) {
     printf("error in mapping memoriy\n");
     CloseHandle(hMapping);
@@ -18,14 +29,32 @@ int validator(HANDLE hFile) {
 //verify the MZ signature
   PIMAGE_DOS_HEADER imageDosHeader = (PIMAGE_DOS_HEADER) pBase;
   if (imageDosHeader -> e_magic != IMAGE_DOS_SIGNATURE) {
-    printf("the program have a different signature");
+    printf("the program have a different signature\n");
     UnmapViewOfFile(pBase);
     CloseHandle(hMapping);
     return 1;
   }
 
-
   
+//get pe header offset
+  DWORD peOffset = imageDosHeader->e_lfanew;
+  printf("offset: %x", peOffset);
+  if (peOffset >= size.QuadPart || peOffset < sizeof(IMAGE_DOS_HEADER)) {
+    UnmapViewOfFile(pBase);
+    CloseHandle(hMapping);
+    return ERROR_BAD_EXE_FORMAT;
+}
+
+
+//get PE header
+IMAGE_NT_HEADERS* ntHeaders = (IMAGE_NT_HEADERS*)(pBase + peOffset);
+//validate PE signature
+if (ntHeaders->Signature != 0x00004550) {  // "PE\0\0"
+    UnmapViewOfFile(pBase);
+    CloseHandle(hMapping);
+    return ERROR_BAD_EXE_FORMAT;
+}
+
   UnmapViewOfFile(pBase);
   CloseHandle(hMapping);
   return 0;
