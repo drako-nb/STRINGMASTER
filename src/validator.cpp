@@ -3,10 +3,9 @@
 
 
 //checking that is not in DOS mode
-int validator(HANDLE hFile) {
+int validator(HANDLE hFile,int* outArchitecture) {
 
   LARGE_INTEGER size;
-  GetFileSizeEx(hFile, &size);
   if (!GetFileSizeEx(hFile, &size)) {
     printf("error getting file size\n");
     return 1;
@@ -26,6 +25,13 @@ int validator(HANDLE hFile) {
     CloseHandle(hMapping);
     return 1;
   }
+  
+  if ((ULONGLONG)size.QuadPart < sizeof(IMAGE_DOS_HEADER)) {
+    printf("file too small\n");
+    UnmapViewOfFile(pBase);
+    CloseHandle(hMapping);
+    return ERROR_BAD_EXE_FORMAT;
+}
 //verify the MZ signature
   PIMAGE_DOS_HEADER imageDosHeader = (PIMAGE_DOS_HEADER) pBase;
   if (imageDosHeader -> e_magic != IMAGE_DOS_SIGNATURE) {
@@ -46,14 +52,43 @@ int validator(HANDLE hFile) {
 }
 
 
+  
+
 //get PE header
-IMAGE_NT_HEADERS* ntHeaders = (IMAGE_NT_HEADERS*)(pBase + peOffset);
-//validate PE signature
-if (ntHeaders->Signature != 0x00004550) {  // "PE\0\0"
+  IMAGE_NT_HEADERS* ntHeaders = (IMAGE_NT_HEADERS*)(pBase + peOffset);
+//range
+  if ((ULONGLONG)peOffset + sizeof(IMAGE_NT_HEADERS) > (ULONGLONG)size.QuadPart) {
     UnmapViewOfFile(pBase);
     CloseHandle(hMapping);
     return ERROR_BAD_EXE_FORMAT;
 }
+//validate PE signature
+  if (ntHeaders->Signature != 0x00004550) {  // "PE\0\0"
+    UnmapViewOfFile(pBase);
+    CloseHandle(hMapping);
+    return ERROR_BAD_EXE_FORMAT;
+}
+
+  //32bit or 64
+  PIMAGE_OPTIONAL_HEADER32 imageOptionalHeader = (PIMAGE_OPTIONAL_HEADER32)&ntHeaders->OptionalHeader;
+  if (imageOptionalHeader -> Magic == IMAGE_NT_OPTIONAL_HDR32_MAGIC )
+  {
+    *outArchitecture = 32;
+  }
+  else if (imageOptionalHeader -> Magic == IMAGE_NT_OPTIONAL_HDR64_MAGIC)
+  {
+    *outArchitecture = 64;
+  }
+  else
+  {
+  UnmapViewOfFile(pBase);
+  CloseHandle(hMapping);
+  return 1;
+  }
+  
+
+
+
 
   UnmapViewOfFile(pBase);
   CloseHandle(hMapping);
