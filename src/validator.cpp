@@ -44,7 +44,7 @@ int validator(HANDLE hFile,int* outArchitecture) {
   
 //get pe header offset
   DWORD peOffset = imageDosHeader->e_lfanew;
-  printf("offset: %x", peOffset);
+  printf("offset: %x\n", peOffset);
   if (peOffset >= size.QuadPart || peOffset < sizeof(IMAGE_DOS_HEADER)) {
     UnmapViewOfFile(pBase);
     CloseHandle(hMapping);
