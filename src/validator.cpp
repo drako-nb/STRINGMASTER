@@ -3,7 +3,7 @@
 
 
 //checking that is not in DOS mode
-int validator(HANDLE hFile,int* outArchitecture) {
+int validator(HANDLE hFile, int* outArchitecture,char** outPBase, HANDLE* outHMapping, DWORD* outPeOffset,PIMAGE_OPTIONAL_HEADER32* outOpt32, PIMAGE_OPTIONAL_HEADER64* outOpt64) {
 
   LARGE_INTEGER size;
   if (!GetFileSizeEx(hFile, &size)) {
@@ -69,13 +69,15 @@ int validator(HANDLE hFile,int* outArchitecture) {
     return ERROR_BAD_EXE_FORMAT;
 }
 
+
   //32bit or 64
-  PIMAGE_OPTIONAL_HEADER32 imageOptionalHeader = (PIMAGE_OPTIONAL_HEADER32)&ntHeaders->OptionalHeader;
-  if (imageOptionalHeader -> Magic == IMAGE_NT_OPTIONAL_HDR32_MAGIC )
+  PIMAGE_OPTIONAL_HEADER32 opt32 = (PIMAGE_OPTIONAL_HEADER32)&ntHeaders->OptionalHeader;
+  PIMAGE_OPTIONAL_HEADER64 opt64 = (PIMAGE_OPTIONAL_HEADER64)&ntHeaders->OptionalHeader;
+  if (opt32 -> Magic == IMAGE_NT_OPTIONAL_HDR32_MAGIC )
   {
     *outArchitecture = 32;
   }
-  else if (imageOptionalHeader -> Magic == IMAGE_NT_OPTIONAL_HDR64_MAGIC)
+  else if (opt64 -> Magic == IMAGE_NT_OPTIONAL_HDR64_MAGIC)
   {
     *outArchitecture = 64;
   }
@@ -88,7 +90,11 @@ int validator(HANDLE hFile,int* outArchitecture) {
   
 
 
-
+  *outPBase = pBase;
+  *outHMapping = hMapping;
+  *outPeOffset = peOffset;
+  *outOpt32 = opt32;
+  *outOpt64 = opt64;
 
   UnmapViewOfFile(pBase);
   CloseHandle(hMapping);

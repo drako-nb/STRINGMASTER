@@ -1,6 +1,6 @@
 #include "file_reader.hpp"
 #include "validator.hpp"
-#include <stdio.h>
+#include <pe_parser.hpp>
 
 int main(int argc, const char* argv[]) { 
     HANDLE hFile = file_reader(argc, argv);
@@ -9,14 +9,22 @@ int main(int argc, const char* argv[]) {
     }
 
     int architecture = 0;
-    int result = validator(hFile, &architecture);
+    char* pBase = nullptr;
+    HANDLE hMapping = nullptr;
+    DWORD peOffset = 0;
+    PIMAGE_OPTIONAL_HEADER32 opt32 = nullptr;
+    PIMAGE_OPTIONAL_HEADER64 opt64 = nullptr;
 
-    if (result == 0) {
-        printf("Architecture: %d bit\n", architecture);
-    } else {
-        printf("(not valid file...  %d)\n", result);
+    int result = validator(hFile, &architecture, &pBase, &hMapping, &peOffset, &opt32, &opt64);
+
+    if (result != 0) {
+        return 1;
     }
 
+    pe_parser(pBase, peOffset, architecture, opt32, opt64);
+
+    UnmapViewOfFile(pBase);
+    CloseHandle(hMapping);
     CloseHandle(hFile);
     return 0;
 }
