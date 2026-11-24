@@ -1,6 +1,6 @@
 #include "file_reader.hpp"
 #include "validator.hpp"
-#include <pe_parser.hpp>
+#include "pe_parser.hpp"
 
 int main(int argc, const char* argv[]) { 
     HANDLE hFile = file_reader(argc, argv);
