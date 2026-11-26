@@ -1,4 +1,5 @@
 #include <Windows.h>
+#include <minwindef.h>
 #include <stdio.h>
 
 
@@ -16,7 +17,7 @@ int validator(HANDLE hFile, int* outArchitecture,char** outPBase, HANDLE* outHMa
     printf("error with the mapping\n");
     return 1;
   }
-
+  
   char* pBase;
   pBase = static_cast<char *>(MapViewOfFile(hMapping, FILE_MAP_READ, 0, 0, 0));
 
@@ -44,7 +45,7 @@ int validator(HANDLE hFile, int* outArchitecture,char** outPBase, HANDLE* outHMa
   
 //get pe header offset
   DWORD peOffset = imageDosHeader->e_lfanew;
-  printf("offset: %x\n", peOffset);
+  printf("offset: %lx\n", peOffset);
   if (peOffset >= size.QuadPart || peOffset < sizeof(IMAGE_DOS_HEADER)) {
     UnmapViewOfFile(pBase);
     CloseHandle(hMapping);

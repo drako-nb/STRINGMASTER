@@ -1,0 +1,3 @@
+-Ihstringmaster
+-xc++
+-std=c++17

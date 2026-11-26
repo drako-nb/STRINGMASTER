@@ -1,4 +1,4 @@
 ### Executable ###
 *.class
 *.exe
-src/main.exe   
+/src/main.exe
