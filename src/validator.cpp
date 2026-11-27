@@ -97,7 +97,6 @@ int validator(HANDLE hFile, int* outArchitecture,char** outPBase, HANDLE* outHMa
   *outOpt32 = opt32;
   *outOpt64 = opt64;
 
-  UnmapViewOfFile(pBase);
-  CloseHandle(hMapping);
+
   return 0;
 }
