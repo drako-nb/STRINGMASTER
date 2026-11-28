@@ -3,6 +3,7 @@
 #include "pe_parser.hpp"
 
 int main(int argc, const char* argv[]) { 
+    
     HANDLE hFile = file_reader(argc, argv);
     if (hFile == INVALID_HANDLE_VALUE) {
         return 1;
