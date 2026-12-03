@@ -1,6 +1,7 @@
 #include "file_reader.hpp"
 #include "validator.hpp"
 #include "pe_parser.hpp"
+#include "string_extractor.hpp"
 
 int main(int argc, const char* argv[]) { 
     
@@ -15,14 +16,16 @@ int main(int argc, const char* argv[]) {
     DWORD peOffset = 0;
     PIMAGE_OPTIONAL_HEADER32 opt32 = nullptr;
     PIMAGE_OPTIONAL_HEADER64 opt64 = nullptr;
-
-    int result = validator(hFile, &architecture, &pBase, &hMapping, &peOffset, &opt32, &opt64);
+    LARGE_INTEGER size;
+    int min_len = 4;
+    int result = validator(hFile, &architecture, &pBase, &hMapping, &peOffset, &opt32, &opt64,&size);
 
     if (result != 0) {
         return 1;
     }
 
     pe_parser(pBase, peOffset, architecture, opt32, opt64);
+    string_extractor(pBase,size,min_len);
 
     UnmapViewOfFile(pBase);
     CloseHandle(hMapping);

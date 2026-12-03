@@ -1,10 +1,9 @@
 #include <Windows.h>
-#include <minwindef.h>
 #include <stdio.h>
 
 
 //checking that is not in DOS mode
-int validator(HANDLE hFile, int* outArchitecture,char** outPBase, HANDLE* outHMapping, DWORD* outPeOffset,PIMAGE_OPTIONAL_HEADER32* outOpt32, PIMAGE_OPTIONAL_HEADER64* outOpt64) {
+int validator(HANDLE hFile, int* outArchitecture,char** outPBase, HANDLE* outHMapping, DWORD* outPeOffset,PIMAGE_OPTIONAL_HEADER32* outOpt32, PIMAGE_OPTIONAL_HEADER64* outOpt64,LARGE_INTEGER* outSize) {
 
   LARGE_INTEGER size;
   if (!GetFileSizeEx(hFile, &size)) {
@@ -96,7 +95,7 @@ int validator(HANDLE hFile, int* outArchitecture,char** outPBase, HANDLE* outHMa
   *outPeOffset = peOffset;
   *outOpt32 = opt32;
   *outOpt64 = opt64;
-
+  *outSize = size;
 
   return 0;
 }
