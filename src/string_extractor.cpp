@@ -2,15 +2,20 @@
 #include <string>
 #include <windows.h>
 #include <cctype>
+#include <vector>
 
 
+struct FoundString {
+    size_t offset;
+    std::string value;
+};
 
 bool isprintable(unsigned char byte) {
     return std::isprint(byte) != 0;
 }
 
 
-int string_extractor(char* pBase,LARGE_INTEGER size, int min_len){
+int string_extractor(char* pBase,LARGE_INTEGER size, int min_len,std::vector<FoundString>& ascii_strings,std::vector<FoundString>& utf16_strings){
 
 
 //ASCII
