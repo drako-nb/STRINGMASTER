@@ -21,7 +21,7 @@ int string_extractor(char* pBase,LARGE_INTEGER size, int min_len,std::vector<Fou
 //ASCII
 int count = 0;
 std::string buffer = ""; 
-size_t hex;
+size_t hex = 0;
 for (size_t i = 0; i < size.QuadPart; i++) {
     if (isprintable(pBase[i])) {
         if (count == 0) {
@@ -33,14 +33,14 @@ for (size_t i = 0; i < size.QuadPart; i++) {
      
     else {
         if(count >= min_len){
-            printf("offset: %zu   %s\n",hex,buffer.c_str());
+            ascii_strings.push_back({hex, buffer});
         }
         count = 0;
         buffer = "";
     }
 }   
     if(count >= min_len){
-            printf("offset: %zu   %s\n",hex,buffer.c_str());}
+            ascii_strings.push_back({hex, buffer});}
         
 
 //UTF-16LE 2byte for char
@@ -58,15 +58,16 @@ for (size_t i = 0; i < (size.QuadPart - 1); i++) {
      
     else {
         if(count >= min_len){
-            printf("offset: %zu   %s\n",hex,buffer.c_str());
+            utf16_strings.push_back({hex, buffer});
         }
         count = 0;
         buffer = "";
     }   
-    if(count >= min_len){
-            printf("offset: %zu   %s\n",hex,buffer.c_str());}
-
     
 }
+if(count >= min_len){
+            utf16_strings.push_back({hex, buffer});}
+
+            
 return 0;
 }

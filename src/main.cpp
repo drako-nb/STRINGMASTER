@@ -18,6 +18,10 @@ int main(int argc, const char* argv[]) {
     PIMAGE_OPTIONAL_HEADER64 opt64 = nullptr;
     LARGE_INTEGER size;
     int min_len = 4;
+    std::vector<FoundString> ascii_result;
+    std::vector<FoundString> utf16_result;
+
+
     int result = validator(hFile, &architecture, &pBase, &hMapping, &peOffset, &opt32, &opt64,&size);
 
     if (result != 0) {
@@ -25,7 +29,7 @@ int main(int argc, const char* argv[]) {
     }
 
     pe_parser(pBase, peOffset, architecture, opt32, opt64);
-    string_extractor(pBase,size,min_len);
+    string_extractor(pBase,size,ascii_result,utf16_result,min_len);
 
     UnmapViewOfFile(pBase);
     CloseHandle(hMapping);
