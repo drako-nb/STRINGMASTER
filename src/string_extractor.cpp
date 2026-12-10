@@ -8,6 +8,7 @@
 struct FoundString {
     size_t offset;
     std::string value;
+    std::string category;
 };
 
 bool isprintable(unsigned char byte) {
@@ -33,14 +34,14 @@ for (size_t i = 0; i < size.QuadPart; i++) {
      
     else {
         if(count >= min_len){
-            ascii_strings.push_back({hex, buffer});
+            ascii_strings.push_back({hex, buffer,""});
         }
         count = 0;
         buffer = "";
     }
 }   
     if(count >= min_len){
-            ascii_strings.push_back({hex, buffer});}
+            ascii_strings.push_back({hex, buffer,""});}
         
 
 //UTF-16LE 2byte for char
@@ -58,7 +59,7 @@ for (size_t i = 0; i < (size.QuadPart - 1); i++) {
      
     else {
         if(count >= min_len){
-            utf16_strings.push_back({hex, buffer});
+            utf16_strings.push_back({hex, buffer, ""});
         }
         count = 0;
         buffer = "";
@@ -66,7 +67,7 @@ for (size_t i = 0; i < (size.QuadPart - 1); i++) {
     
 }
 if(count >= min_len){
-            utf16_strings.push_back({hex, buffer});}
+            utf16_strings.push_back({hex, buffer, ""});}
 
             
 return 0;
