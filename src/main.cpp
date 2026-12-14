@@ -2,6 +2,7 @@
 #include "validator.hpp"
 #include "pe_parser.hpp"
 #include "string_extractor.hpp"
+#include "exporter.hpp"
 
 int main(int argc, const char* argv[]) { 
     
@@ -20,7 +21,7 @@ int main(int argc, const char* argv[]) {
     int min_len = 4;
     std::vector<FoundString> ascii_result;
     std::vector<FoundString> utf16_result;
-
+    std::vector<FoundString> iocs_result;
 
     int result = validator(hFile, &architecture, &pBase, &hMapping, &peOffset, &opt32, &opt64,&size);
 
@@ -30,6 +31,8 @@ int main(int argc, const char* argv[]) {
 
     pe_parser(pBase, peOffset, architecture, opt32, opt64);
     string_extractor(pBase,size,ascii_result,utf16_result,min_len);
+    exporter(iocs_result);
+
 
     UnmapViewOfFile(pBase);
     CloseHandle(hMapping);
