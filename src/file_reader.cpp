@@ -1,6 +1,5 @@
-#include <iostream>
-#include <string>
 #include <Windows.h>
+#include <cstdio>
 
 
 HANDLE file_reader(int argc, const char *argv[]) {

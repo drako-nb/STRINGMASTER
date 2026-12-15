@@ -15,6 +15,7 @@ int exporter(const std::vector<FoundString> iocs_result){
 
 
     std::ofstream outtxt("data.txt");
+    if (!outtxt) return 1;
     for (const auto& x : iocs_result)
         outtxt << x << '\n';
 

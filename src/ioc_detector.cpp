@@ -59,9 +59,10 @@ std::vector<FoundString> ioc_detector(std::vector<FoundString>& ascii_strings,st
             iocs_result.push_back({aso,asv,"path"});
         }   
         //registy key
-        if (asv.starts_with("HKEY_LOCAL_MACHINE") ||  asv.starts_with("HKEY_CURRENT_USER") || asv.starts_with("HKEY_CLASSES_ROOT") || asv.starts_with("HKEY_USERS") || asv.starts_with("HKEY_CURRENT_CONFIG") || asv.starts_with("HKLM") ){
-            iocs_result.push_back({aso,asv,"regkey"});
-    }
+        if (starts_with(asv, "HKEY_LOCAL_MACHINE") || starts_with(asv, "HKEY_CURRENT_USER") ||
+            starts_with(asv, "HKEY_CLASSES_ROOT")  || starts_with(asv, "HKEY_USERS") ||
+            starts_with(asv, "HKEY_CURRENT_CONFIG") || starts_with(asv, "HKLM")) {
+            iocs_result.push_back({aso, asv, "regkey"});}
     }
 
 
@@ -100,9 +101,10 @@ std::vector<FoundString> ioc_detector(std::vector<FoundString>& ascii_strings,st
             iocs_result.push_back({uso,usv,"path"});
         }   
         //registy key
-        if (usv.starts_with("HKEY_LOCAL_MACHINE") ||  usv.starts_with("HKEY_CURRENT_USER") || usv.starts_with("HKEY_CLASSES_ROOT") || usv.starts_with("HKEY_USERS") || usv.starts_with("HKEY_CURRENT_CONFIG") || usv.starts_with("HKLM") ){
-            iocs_result.push_back({uso,usv,"regkey"});
-    }
+        if (starts_with(usv, "HKEY_LOCAL_MACHINE") || starts_with(usv, "HKEY_CURRENT_USER") ||
+            starts_with(usv, "HKEY_CLASSES_ROOT")  || starts_with(usv, "HKEY_USERS") ||
+            starts_with(usv, "HKEY_CURRENT_CONFIG") || starts_with(usv, "HKLM")) {
+                iocs_result.push_back({uso, usv, "regkey"});}
     }
 
 

@@ -1,4 +1,13 @@
-### Executable ###
-*.class
+# Executables
 *.exe
-/src/main.exe
+*.class
+
+# Output files
+/src/data.txt
+/src/data.src
+
+
+/src/*.txt
+/src/*.src
+/src/*.exe
+/src/*.json

@@ -16,7 +16,7 @@ bool isprintable(unsigned char byte) {
 }
 
 
-int string_extractor(char* pBase,LARGE_INTEGER size, int min_len,std::vector<FoundString>& ascii_strings,std::vector<FoundString>& utf16_strings){
+int string_extractor(char* pBase, LARGE_INTEGER size,std::vector<FoundString>& ascii_strings,std::vector<FoundString>& utf16_strings,int min_len){
 
 
 //ASCII
