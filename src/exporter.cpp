@@ -7,7 +7,7 @@
 
 
 std::ostream& operator<<(std::ostream& os, const FoundString& fs) {
-    os << fs.offset << ", " << fs.value << ", " << fs.category;
+    os <<"offset: "<<fs.offset << ", value: " << fs.value << ", category: " << fs.category;
     return os;
 }
 

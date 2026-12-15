@@ -16,7 +16,7 @@ HANDLE file_reader(int argc, const char *argv[]) {
     return INVALID_HANDLE_VALUE;
   }
 
-  printf("file opened with success\n");
+  printf("File opened with success\n\n");
 
   return hFile;
 }
